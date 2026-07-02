@@ -22,7 +22,7 @@ Welcome to the repository for my personal portfolio! This project is a highly in
 - **Icons:** [Lucide React](https://lucide.dev/)
 - **Email Handling:** [EmailJS](https://www.emailjs.com/)
 - **Styling:** Vanilla CSS (CSS Variables, Flexbox, CSS Grid, 3D Transforms)
-- **Deployment:** Ready for [Netlify](https://www.netlify.com/) (configured in `netlify.toml`)
+- **Deployment:** Ready for [Vercel](https://vercel.com/) (configured in `vercel.json`)
 
 ## 🛠️ Getting Started
 
@@ -69,7 +69,7 @@ This will generate optimized static assets in the `dist/` directory.
 This portfolio has been professionally audited and includes:
 - **0 Vulnerable Dependencies** (Validated via `npm audit`).
 - **DOMParser Sanitization:** Replaces vulnerable regex HTML stripping to prevent DOM-based XSS in the contact form.
-- **Strict Headers:** `netlify.toml` configured with `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Strict-Transport-Security`.
+- **Strict Headers:** `vercel.json` configured with `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Strict-Transport-Security`.
 
 ## 📄 License
 
