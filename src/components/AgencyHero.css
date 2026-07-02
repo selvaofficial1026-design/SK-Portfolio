@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.agency-app-window {
+  width: 100%;
+  height: 100%;
+  background-color: #fffaf6;
+  color: #2a1400;
+  overflow-y: auto;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.agency-hero-container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 80px 24px 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.agency-h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: #2a1400;
+  margin: 0;
+  max-width: 900px;
+}
+
+.agency-subtext {
+  font-size: 1.125rem;
+  color: #9a6a4a;
+  max-width: 42rem;
+  margin-top: 1rem;
+  line-height: 1.625;
+  font-weight: 400;
+}
+
+/* ── TRUST METRICS ── */
+.trust-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 48px;
+  padding: 18px 40px;
+  background: #fff8f0;
+  border: 1px solid #f0dece;
+  border-radius: 100px;
+  box-shadow: 0 1px 3px rgba(232,123,56,0.06);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #e87b38;
+  letter-spacing: -0.02em;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #c49a7a;
+  margin-top: 4px;
+}
+
+.metric-divider {
+  width: 1px;
+  height: 32px;
+  background-color: #f0dece;
+}
+
+/* ── BENTO GRID ── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Base card */
+.bento-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #f0dece;
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: left;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 8px rgba(232,123,56,0.04);
+  overflow: hidden;
+  cursor: default;
+}
+
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, var(--card-glow, rgba(232,123,56,0.05)) 0%, transparent 65%);
+  opacity: 1;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 32px rgba(232,123,56,0.1),
+    0 0 0 1.5px var(--card-border, #f0dece);
+}
+
+.bento-card:hover .bento-icon-wrapper {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 10px 20px var(--card-glow, rgba(232,123,56,0.2));
+}
+
+/* ── CARD COLOUR THEMES ── */
+
+/* Orange — Primary brand (Precision Design) */
+.bento-card.bento-blue {
+  --card-color:  #e87b38;
+  --card-border: #fde8d2;
+  --card-glow:   rgba(232,123,56,0.08);
+}
+
+/* Amber — (Scalable Systems) */
+.bento-card.bento-amber {
+  --card-color:  #c45f1a;
+  --card-border: #fde8d2;
+  --card-glow:   rgba(196,95,26,0.06);
+}
+
+/* Warm green — (Secure by Default) */
+.bento-card.bento-green {
+  --card-color:  #059669;
+  --card-border: #A7F3D0;
+  --card-glow:   rgba(5,150,105,0.06);
+}
+
+.bento-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-icon-wrapper.blue  { background: #fff0e4; color: #e87b38; }
+.bento-icon-wrapper.amber { background: #fff4e0; color: #c45f1a; }
+.bento-icon-wrapper.green { background: #ECFDF5; color: #059669; }
+
+.bento-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--card-color, #2a1400);
+  margin: 0 0 8px 0;
+}
+
+.bento-card p {
+  font-size: 0.875rem;
+  color: #9a6a4a;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .agency-hero-container { padding: 40px 16px 40px 16px; }
+  .agency-h1 { font-size: 2.2rem; }
+  .agency-subtext { font-size: 1rem; }
+  .trust-metrics { flex-direction: column; border-radius: 24px; gap: 16px; padding: 24px; width: 100%; }
+  .metric-divider { width: 100%; height: 1px; }
+  .bento-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+  .bento-card { padding: 24px 20px; }
+}

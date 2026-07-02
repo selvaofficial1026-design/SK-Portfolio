@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  /* ── OPTION A: COOL PRECISION SYSTEM ── */
+
+  /* Backgrounds — alternating for depth */
+  --bg-primary:    #F8FAFC;   /* Slate 50  — default page bg */
+  --bg-secondary:  #F1F5F9;   /* Slate 100 — alternate sections */
+  --bg-card:       #FFFFFF;   /* Pure white cards */
+  --bg-color:      #F8FAFC;   /* Legacy alias */
+
+  /* Typography */
+  --text-primary:   #0F172A;  /* Slate 900 — headings */
+  --text-secondary: #475569;  /* Slate 500 — body */
+  --text-muted:     #94A3B8;  /* Slate 400 — captions, labels */
+
+  /* Accent - Brand Orange (Selva's Portfolio) */
+  --accent-color:   #e87b38;
+  --accent-hover:   #c45f1a;
+  --accent-light:   #fff0e4;
+  --accent-border:  #fde8d2;
+  --accent-glow:    rgba(232, 123, 56, 0.25);
+
+  /* Supporting palette (WCAG-passing on white) */
+  --green:          #059669;  /* Emerald 600 — 4.5:1 on white ✅ */
+  --green-bg:       #ECFDF5;  /* Emerald 50 */
+  --green-border:   #A7F3D0;  /* Emerald 200 */
+  --green-glow:     rgba(5, 150, 105, 0.15);
+
+  --amber:          #D97706;  /* Amber 600 — 4.5:1 on white ✅ */
+  --amber-bg:       #FFFBEB;  /* Amber 50 */
+  --amber-border:   #FDE68A;  /* Amber 200 */
+  --amber-glow:     rgba(217, 119, 6, 0.15);
+
+  /* Borders */
+  --border-default: #E2E8F0;  /* Slate 200 */
+  --border-strong:  #CBD5E1;  /* Slate 300 */
+
+  /* Glass */
+  --glass-bg:       rgba(255, 255, 255, 0.75);
+  --glass-border:   rgba(226, 232, 240, 0.8);
+
+  /* Font */
+  --font-main: 'Outfit', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Prevent content from being hidden behind iPhone notch/home bar */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  /* Remove tap highlight flash on mobile */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+p {
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #fff, var(--text-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.accent-text {
+  color: var(--accent-color);
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }

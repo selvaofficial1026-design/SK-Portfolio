@@ -1,0 +1,733 @@
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 60% 40%, #DBEAFE 0%, #F1F5F9 45%, #F8FAFC 100%);
+  overflow: hidden;
+}
+
+.laptop-wrapper {
+  perspective: 2500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+}
+
+.laptop-3d {
+  position: relative;
+  width: 850px;
+  height: 540px;
+  transform-style: preserve-3d;
+  margin: 0 auto; 
+}
+
+/* ---------------- LID ---------------- */
+.lid {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  z-index: 10;
+}
+
+.lid-front, .lid-back {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 24px;
+  backface-visibility: hidden;
+}
+
+/* Back of the screen (Outer cover) - Realistic Metal */
+.lid-back {
+  background: linear-gradient(145deg, #e6e9ef 0%, #b8bfc8 100%);
+  transform: rotateX(180deg) translateZ(1px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), inset 0 -2px 5px rgba(0,0,0,0.1), 0 -5px 15px rgba(0,0,0,0.15);
+  border: 1px solid #a3a9b2;
+}
+
+.lid-back-reflection {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(105deg, rgba(255,255,255,0.4) 0%, transparent 40%);
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+.logo-container {
+  transform: rotateZ(180deg);
+  z-index: 5;
+}
+
+/* Realistic Glowing Logo */
+.logo-text {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #fff;
+  font-family: var(--font-main);
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 20px rgba(255,255,255,0.5), 0 0 30px rgba(255,255,255,0.3);
+  opacity: 0.95;
+}
+
+/* Front of the screen - Bezel */
+.lid-front {
+  background: #000; 
+  border: 2px solid #555;
+  padding: 16px; /* Thick bezel like macbook pro */
+  box-sizing: border-box;
+  transform: rotateX(0deg) translateZ(1px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 0 1px #222;
+  border-radius: 24px;
+}
+
+.webcam {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #111;
+  border-radius: 50%;
+  box-shadow: inset 0 -1px 2px rgba(255,255,255,0.2), inset 0 1px 2px rgba(0,0,0,0.8);
+  border: 1px solid #000;
+}
+
+/* Screen */
+.screen {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* Dynamic Screen Lighting / Glare */
+.screen::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* MAC UI ELEMENTS */
+.mac-ui {
+  background-color: #000;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.boot-screen {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.boot-logo {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #fff, #aaa);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.boot-progress-bar {
+  width: 140px;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.boot-progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.desktop-ui {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 10%, rgba(248, 180, 90, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(232, 123, 56, 0.08) 0%, transparent 60%),
+    linear-gradient(150deg, #FFF9F2 0%, #FFF5EB 45%, #FFF8F3 100%);
+}
+
+/* Subtle warm grain for premium texture */
+.desktop-ui::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* Everything above grain */
+.desktop-ui > * {
+  position: relative;
+  z-index: 2;
+}
+
+.mac-menu-bar {
+  width: 100%;
+  height: 24px;
+  background: rgba(255, 249, 242, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2a1a0a;
+  z-index: 50;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  box-sizing: border-box;
+}
+
+.menu-left, .menu-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-left span { cursor: default; }
+.menu-left .bold { font-weight: 600; }
+.menu-left .menu-item { cursor: pointer; transition: opacity 0.2s; }
+.menu-left .menu-item:hover { opacity: 0.7; }
+
+.mac-window {
+  margin: 80px auto 0;
+  width: 500px;
+  background: rgba(15, 15, 20, 0.85); /* Darker, sleek terminal */
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.3);
+  overflow: hidden;
+  z-index: 20;
+  position: relative;
+}
+
+.window-header {
+  min-height: 32px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  height: auto;
+  background: rgba(40, 40, 45, 0.9);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.window-controls {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), inset 0 -1px 1px rgba(0,0,0,0.2);
+}
+.dot.red { background: #ff5f56; border: 1px solid #e0443e; }
+.dot.yellow { background: #ffbd2e; border: 1px solid #dea123; }
+.dot.green { background: #27c93f; border: 1px solid #1aab29; }
+
+.window-title {
+  font-size: 12px;
+  color: #999;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+  padding: 0 60px; /* space for controls */
+}
+
+.terminal-body {
+  padding: 15px 20px;
+  text-align: left;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.terminal-line {
+  opacity: 0;
+  animation: fadeInLine 0.1s forwards;
+}
+
+.terminal-line.delay-1 { animation-delay: 0.5s; }
+.terminal-line.delay-2 { animation-delay: 1.0s; }
+.terminal-line.delay-3 { animation-delay: 1.5s; }
+.terminal-line.delay-4 { animation-delay: 2.0s; }
+.terminal-line.delay-5 { animation-delay: 2.5s; }
+
+@keyframes fadeInLine {
+  to { opacity: 1; }
+}
+
+.term-green { color: #4ade80; }
+.term-blue { color: #60a5fa; }
+.term-purple { color: #c084fc; letter-spacing: 1px; }
+.font-bold { font-weight: 700; }
+
+.term-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: #e0e0e0;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* APP WINDOWS (Safari, etc.) */
+.mac-os-window {
+  position: absolute;
+  top: 35px; /* Just below menu bar */
+  left: 20px;
+  right: 20px;
+  bottom: 85px; /* Above dock */
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 60; /* Above terminal and dock */
+  display: flex;
+  flex-direction: column;
+}
+
+.mac-os-window-header {
+  min-height: 38px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  height: auto;
+  background: linear-gradient(to bottom, #fdfdfd, #f1f1f1);
+  border-bottom: 1px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mac-os-window-header .window-title { 
+  color: #475569; 
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mac-os-window-body {
+  flex-grow: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* MAC DOCK */
+.mac-dock {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 65px;
+  background: rgba(255, 248, 238, 0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(232, 123, 56, 0.12);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 12px;
+  z-index: 50;
+  box-shadow: 0 8px 32px rgba(200, 100, 30, 0.1), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.dock-icon-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dock-tooltip {
+  position: absolute;
+  top: -45px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 100;
+}
+
+.dock-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid rgba(0, 0, 0, 0.85);
+}
+
+.dock-icon-wrapper:hover .dock-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dock-tooltip.force-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dock-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+.dock-icon.hero-icon { background: linear-gradient(135deg, #1cb5e0, #000046); }
+.dock-icon.skills-icon { background: linear-gradient(to bottom, #f59e0b, #d97706); }
+.dock-icon.solutions-icon { background: linear-gradient(to bottom, #3b82f6, #1d4ed8); }
+.dock-icon.projects-icon { background: linear-gradient(to bottom, #10b981, #047857); }
+.dock-icon.config-icon { background: linear-gradient(to bottom, #8b5cf6, #6d28d9); }
+
+.dock-icon-wrapper:hover .dock-icon,
+.dock-icon.force-hover {
+  transform: scale(1.15) translateY(-5px);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 35px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 4px;
+}
+
+/* ---------------- BASE ---------------- */
+.base {
+  position: absolute;
+  top: 100%; left: 0;
+  width: 100%;
+  height: 560px; /* Base is deeper than screen */
+  background: linear-gradient(to bottom, #dcdfe4, #b4bbc3);
+  transform-origin: top center;
+  transform: rotateX(-90deg); 
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 40px 60px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.9);
+  border: 1px solid #9aa0a7;
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.base-top-reflection {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 100px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  border-radius: 0 0 30px 30px;
+  pointer-events: none;
+}
+
+.speaker-grill {
+  position: absolute;
+  top: 40px;
+  width: 50px;
+  height: 300px;
+  background-image: radial-gradient(#666 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.3;
+}
+.speaker-grill.left { left: 30px; }
+.speaker-grill.right { right: 30px; }
+
+.keyboard-well {
+  width: 76%;
+  height: 260px;
+  background: #b5bcc5;
+  margin-top: 40px;
+  border-radius: 8px;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,0.15), inset 0 0 2px rgba(0,0,0,0.2), 0 1px 1px rgba(255,255,255,0.6);
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Realistic Keyboard Grid Texture */
+.keyboard {
+  width: 100%;
+  height: 100%;
+  background: #181818;
+  border-radius: 4px;
+  background-image: 
+    linear-gradient(to right, #333 1px, transparent 1px),
+    linear-gradient(to bottom, #333 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: center;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.trackpad {
+  width: 38%;
+  height: 180px;
+  background: #c8ced5;
+  margin-top: 30px;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.15), inset 0 0 1px rgba(0,0,0,0.3), 0 1px 2px rgba(255,255,255,0.7);
+  position: relative;
+  z-index: 2;
+}
+
+.base-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 8px;
+  background: #999;
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 0;
+    align-items: stretch;
+  }
+  
+  .laptop-wrapper {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .laptop-3d {
+    width: 100vw;
+    height: 100%;
+    margin: 0;
+  }
+
+  /* Hide the physical laptop parts on mobile, keep just the screen */
+  .lid-back, .base, .lid-front {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    background: #000;
+  }
+  
+  .webcam {
+    display: none;
+  }
+
+  .screen {
+    border-radius: 0;
+    height: 100%;
+  }
+
+  /* Mac Menu Bar */
+  .mac-menu-bar {
+    padding: 0 10px;
+    height: 32px;
+  }
+
+  .hide-on-mobile {
+    display: none;
+  }
+
+  .menu-item-wrapper {
+    margin: 0 3px;
+  }
+
+  .menu-right {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  
+  .menu-left {
+    gap: 6px;
+  }
+
+  /* Tooltips don’t work on touch devices — hide them on mobile */
+  .top-tooltip {
+    display: none;
+  }
+
+  .mac-window {
+    width: 95%;
+    margin: 50px auto 0;
+    border-radius: 12px;
+  }
+  
+  .terminal-hidden {
+    display: none !important;
+  }
+
+  .terminal-body {
+    font-size: 11px;
+    padding: 12px;
+  }
+
+  /* App windows — full width, respect safe area */
+  .mac-os-window {
+    top: 32px;
+    left: 0;
+    right: 0;
+    bottom: 80px;
+    /* Safe area for iPhone home bar */
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+  }
+  
+  /* Dock */
+  .mac-dock {
+    width: calc(100% - 24px);
+    height: 60px;
+    bottom: 10px;
+    /* Push up above iPhone home indicator */
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    border-radius: 16px;
+    padding: 0 8px;
+    gap: 6px;
+    justify-content: center;
+  }
+  
+  .dock-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  /* Dock tooltips — no hover on mobile, hide them */
+  .dock-tooltip {
+    display: none;
+  }
+}
+
+/* Extra small phones (SE, Galaxy A series) */
+@media (max-width: 390px) {
+  .mac-dock {
+    gap: 4px;
+    padding: 0 6px;
+  }
+
+  .dock-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .laptop-3d {
+    width: 90vw;
+    height: 56vw;
+  }
+  .base { height: 60vw; }
+}
+
+.menu-item-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-tooltip {
+  position: absolute;
+  top: 30px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 100;
+}
+
+.top-tooltip::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid rgba(0, 0, 0, 0.85);
+}
+
+.menu-item-wrapper:hover .top-tooltip,
+.top-tooltip.force-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-item.force-hover {
+  opacity: 0.7;
+  transform: scale(1.1);
+}
