@@ -1,23 +1,57 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle2, User, Mail, MessageSquare, Briefcase } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 import './ProjectConfigurator.css';
 
+// ─── EmailJS Config (set these in your .env file as VITE_ prefixed vars) ────
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  || 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || 'YOUR_PUBLIC_KEY';
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Secure XSS strip — removes malicious HTML tags
+const sanitize = (str) => {
+  const doc = new DOMParser().parseFromString(str, 'text/html');
+  return doc.body.textContent || "";
+};
+
 const ProjectConfigurator = () => {
-  const [status, setStatus] = useState('idle'); // 'idle', 'sending', 'success'
+  const formRef = useRef();
+  const [status, setStatus] = useState('idle'); // 'idle', 'sending', 'success', 'error'
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
-    // Simulate network request
-    setTimeout(() => {
+    
+    const safeName = sanitize(formData.name);
+    const safeEmail = sanitize(formData.email);
+    const safeMsg = sanitize(`Subject: ${formData.subject}\n\n${formData.message}`);
+
+    if (!safeName || !safeEmail) {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+      return;
+    }
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        { from_name: safeName, from_email: safeEmail, message: safeMsg },
+        EMAILJS_PUBLIC_KEY
+      );
       setStatus('success');
-    }, 1500);
+    } catch (err) {
+      console.error('EmailJS Error:', err);
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+    }
   };
 
   const resetForm = () => {
@@ -76,6 +110,7 @@ const ProjectConfigurator = () => {
             ) : (
               <motion.form 
                 key="form"
+                ref={formRef}
                 className="contact-form"
                 onSubmit={handleSubmit}
                 initial={{ opacity: 0, y: 20 }}
@@ -83,6 +118,11 @@ const ProjectConfigurator = () => {
                 exit={{ opacity: 0, y: -20 }}
               >
                 <h2 className="form-title">Send a Message</h2>
+                {status === 'error' && (
+                  <div style={{ color: '#ef4444', marginBottom: '16px', fontSize: '0.9rem', fontWeight: 600 }}>
+                    Something went wrong. Please try again.
+                  </div>
+                )}
                 <div className="form-grid">
                   
                   <div className="input-group">

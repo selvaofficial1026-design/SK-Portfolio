@@ -10,8 +10,11 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TE
 const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || 'YOUR_PUBLIC_KEY';
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Basic XSS strip — removes HTML/script tags from user input before sending
-const sanitize = (str) => str.replace(/<[^>]*>/g, '').trim();
+// Secure XSS strip — removes malicious HTML tags
+const sanitize = (str) => {
+  const doc = new DOMParser().parseFromString(str, 'text/html');
+  return doc.body.textContent || "";
+};
 
 const Contact = () => {
   const formRef = useRef();
