@@ -72,13 +72,7 @@ const ProjectConfigurator = () => {
           </div>
 
           <div className="contact-info-cards">
-            <div className="info-card">
-              <Mail className="info-icon" size={20} />
-              <div>
-                <h4>Email Me</h4>
-                <p>hello@selvakumaran.com</p>
-              </div>
-            </div>
+
             <div className="info-card">
               <Briefcase className="info-icon" size={20} />
               <div>
