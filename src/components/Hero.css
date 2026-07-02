@@ -1,5 +1,6 @@
 .hero-section {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -352,6 +353,12 @@
   color: #475569; 
   font-size: 13px;
   font-weight: 600;
+  padding: 0 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  width: 100%;
 }
 
 .mac-os-window-body {
@@ -601,6 +608,16 @@
     white-space: nowrap;
     font-size: 11px;
   }
+
+  /* DISABLE HEAVY GPU FILTERS ON MOBILE FOR 60FPS PERFORMANCE */
+  .desktop-ui::before {
+    display: none !important;
+  }
+  
+  .mac-menu-bar {
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+  }
   
   .menu-left {
     gap: 6px;
@@ -648,6 +665,8 @@
     padding: 0 8px;
     gap: 6px;
     justify-content: center;
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
   }
   
   .dock-icon {
@@ -656,9 +675,23 @@
     border-radius: 10px;
   }
 
-  /* Dock tooltips — no hover on mobile, hide them */
+  /* Allow tooltips to show during the automated tour, but scale them down slightly */
   .dock-tooltip {
-    display: none;
+    font-size: 10px;
+    padding: 4px 8px;
+    top: -35px;
+  }
+  
+  .dock-tooltip::after {
+    bottom: -4px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid rgba(0, 0, 0, 0.85);
+  }
+
+  .mac-os-window-header .window-title {
+    font-size: 11px;
+    padding: 0 50px;
   }
 }
 
